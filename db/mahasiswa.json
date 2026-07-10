@@ -1,0 +1,14 @@
+[
+  { "id": 1, "nim": "20211001", "nama": "Budi Santoso", "status": false, "max_sks": 20 },
+  { "id": 2, "nim": "20211002", "nama": "Siti Aminah", "status": true, "max_sks": 24 },
+  { "id": 3, "nim": "20211003", "nama": "Ahmad Fauzi", "status": false, "max_sks": 18 },
+  { "id": 4, "nim": "20211004", "nama": "Dewi Lestari", "status": true, "max_sks": 22 },
+  { "id": 5, "nim": "20211005", "nama": "Rudi Hartono", "status": true, "max_sks": 20 },
+  { "id": 6, "nim": "20211006", "nama": "Nur Aisyah", "status": true, "max_sks": 21 },
+  { "id": 7, "nim": "20211007", "nama": "Andi Pratama", "status": false, "max_sks": 18 },
+  { "id": 8, "nim": "20211008", "nama": "Rina Marlina", "status": true, "max_sks": 24 },
+  { "id": 9, "nim": "20211009", "nama": "Fajar Nugroho", "status": true, "max_sks": 6 },
+  { "id": 10, "nim": "20211010", "nama": "Lia Kartika", "status": false, "max_sks": 20 },
+  { "id": 11, "nim": "20211011", "nama": "Yoga Saputra", "status": true, "max_sks": 22 },
+  { "id": 12, "nim": "20211012", "nama": "Maya Sari", "status": true, "max_sks": 18 }
+]

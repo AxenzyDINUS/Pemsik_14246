@@ -1,0 +1,25 @@
+[
+  {
+    "id": 1,
+    "name": "Admin",
+    "email": "admin@mail.com",
+    "password": "123456",
+    "role": "admin",
+    "permission": [
+      "dashboard.page",
+      "mahasiswa.page", "mahasiswa.create", "mahasiswa.update", "mahasiswa.delete",
+      "dosen.page",
+      "matakuliah.page",
+      "rencana-studi.page", "rencana-studi.create", "rencana-studi.update", "rencana-studi.delete",
+      "user.page"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Operator",
+    "email": "operator@mail.com",
+    "password": "operator",
+    "role": "operator",
+    "permission": ["dashboard.page", "mahasiswa.page", "mahasiswa.create", "mahasiswa.update"]
+  }
+]

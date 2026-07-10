@@ -1,0 +1,63 @@
+import { useNavigate, Navigate, Link as RouterLink } from "react-router-dom";
+import Card from "@/Pages/Auth/Components/Card";
+import Heading from "@/Pages/Auth/Components/Heading";
+import Form from "@/Pages/Auth/Components/Form";
+import Label from "@/Pages/Auth/Components/Label";
+import Input from "@/Pages/Auth/Components/Input";
+import Button from "@/Pages/Auth/Components/Button";
+import Link from "@/Pages/Auth/Components/Link";
+import { login } from "@/Utils/Apis/AuthApi";
+import { useAuthStateContext } from "@/Utils/Contexts/AuthContext";
+import { toastSuccess, toastError } from "@/Utils/Helpers/ToastHelpers";
+
+const Login = () => {
+  const navigate = useNavigate();
+  const { user, setUser } = useAuthStateContext();
+
+  // kalau sudah login, langsung ke admin
+  if (user) return <Navigate to="/admin" />;
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const email = e.target.email.value.trim();
+    const password = e.target.password.value.trim();
+    try {
+      const data = await login(email, password);
+      setUser(data); // simpan ke context + localStorage
+      toastSuccess("Login berhasil!");
+      setTimeout(() => navigate("/admin"), 10); // beri waktu context update
+    } catch (err) {
+      toastError(err.message);
+    }
+  };
+
+  return (
+    <Card className="max-w-md">
+      <Heading as="h2">Login</Heading>
+      <Form onSubmit={handleSubmit}>
+        <div>
+          <Label htmlFor="email">Email</Label>
+          <Input type="email" id="email" name="email" placeholder="Masukkan email" required />
+        </div>
+        <div>
+          <Label htmlFor="password">Password</Label>
+          <Input type="password" id="password" name="password" placeholder="Masukkan password" required />
+        </div>
+        <div className="flex justify-between items-center">
+          <label className="flex items-center">
+            <input type="checkbox" className="mr-2" />
+            <span className="text-sm text-gray-600">Ingat saya</span>
+          </label>
+          <Link href="#" className="text-sm">Lupa password?</Link>
+        </div>
+        <Button type="submit" className="w-full">Login</Button>
+      </Form>
+      <p className="text-sm text-center text-gray-600 mt-4">
+        Belum punya akun?{" "}
+        <RouterLink to="/register" className="text-blue-500 hover:underline">Daftar</RouterLink>
+      </p>
+    </Card>
+  );
+};
+
+export default Login;

@@ -1,0 +1,5 @@
+[
+  { "id": 1, "kode": "IF101", "nama": "Pemrograman Dasar", "sks": 3 },
+  { "id": 2, "kode": "IF202", "nama": "Basis Data", "sks": 3 },
+  { "id": 3, "kode": "IF303", "nama": "Pemrograman Web", "sks": 4 }
+]
